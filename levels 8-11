@@ -1,0 +1,28 @@
+# Bandit levels 8 to 11
+
+## Level 8
+- Command: `cat data.txt | sort | uniq -u`
+- What I learned: Pipes chain commands together, passing one command's output into the next. 
+`uniq -u` prints only lines that appear exactly once. 
+It only compares neighbouring lines, so I had to `sort` first.
+
+## Level 9
+- Command: `data.txt|strings | grep ==`
+- What I learned: `strings` pulls the readable text out of a binary file, and `grep` narrows it down to the line I needed.
+
+## Level 10
+- Command: `cat data.txt | base64 -d`
+- What I learned: base64 can encode or decode, so I had to use `-d` to decode.
+
+## Level 11
+- Command: `cat data.txt | tr 'A-Za-z' 'N-ZA-Mn-za-m'`
+- What I learned: Hardest one so far. 
+The text was ROT13, a cipher that shifts every letter 13 places. 
+`tr` swaps one set of characters for another, so I mapped A-Z to N-Z then A-M (and the same for lowercase). 
+I got stuck for a while, and I learned to read the hints and `man tr` before guessing.
+
+## Tomorrow's first step
+- Practise pipes and redirection (`|`, `>`, `>>`, `2>`) with `head`, `tail` and `wc`.
+- Then Bandit level 12: make a working folder in /tmp with `mktemp -d`, 
+copy `data.txt` into it, reverse the hexdump with `xxd -r`, 
+then use `file` to check each layer before decompressing it.
